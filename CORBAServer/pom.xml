@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.agrosense</groupId>
+        <artifactId>agrosense-parent</artifactId>
+        <version>1.0.0</version>
+    </parent>
+
+    <artifactId>corba-server</artifactId>
+    <name>CORBAServer</name>
+
+    <properties>
+        <project.build.sourceEncoding>windows-1252</project.build.sourceEncoding>
+        <maven.compiler.encoding>windows-1252</maven.compiler.encoding>
+    </properties>
+
+
+    <dependencies>
+        <dependency>
+            <groupId>com.agrosense</groupId>
+            <artifactId>agrosense-common</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.agrosense</groupId>
+            <artifactId>udp-server</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.agrosense</groupId>
+            <artifactId>jms-module</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>exec-maven-plugin</artifactId>
+                <version>3.1.0</version>
+                <executions>
+                    <execution>
+                        <id>generate-idl</id>
+                        <phase>generate-sources</phase>
+                        <goals>
+                            <goal>exec</goal>
+                        </goals>
+                        <configuration>
+                            <executable>${java.home}/../bin/idlj</executable>
+                            <arguments>
+                                <argument>-fall</argument>
+                                <argument>-pkgPrefix</argument>
+                                <argument>agrosense</argument>
+                                <argument>com</argument>
+                                <argument>-td</argument>
+                                <argument>${project.build.directory}/generated-sources/idl</argument>
+                                <argument>${project.basedir}/src/main/idl/AgroSense.idl</argument>
+                            </arguments>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>build-helper-maven-plugin</artifactId>
+                <version>3.4.0</version>
+                <executions>
+                    <execution>
+                        <id>add-idl-sources</id>
+                        <phase>generate-sources</phase>
+                        <goals>
+                            <goal>add-source</goal>
+                        </goals>
+                        <configuration>
+                            <sources>
+                                <source>${project.build.directory}/generated-sources/idl</source>
+                            </sources>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+</project>

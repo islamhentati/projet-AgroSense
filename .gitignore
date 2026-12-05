@@ -1,0 +1,21 @@
+# Compiled Java & Maven
+target/
+*.class
+*.jar
+*.war
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Logs & Runtime
+*.log
+activemq-data/
+orb.db/

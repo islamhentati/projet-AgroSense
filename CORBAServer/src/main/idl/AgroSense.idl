@@ -1,0 +1,45 @@
+module agrosense {
+    module corba {
+
+        exception FermeNotFoundException {
+            string message;
+        };
+
+        struct MesureIDL {
+            long fermeId;
+            double temperature;
+            double humiditeSol;
+            double humiditeAir;
+            double precipitations;
+            string timestamp;
+        };
+
+        struct PredictionIDL {
+            long fermeId;
+            boolean irrigationRequise;
+            double probabilite;
+            string recommandation;
+            string timestamp;
+        };
+
+        struct FermeEtatIDL {
+            long id;
+            string nom;
+            string culture;
+            boolean irrigationActive;
+            MesureIDL derniereMesure;
+            PredictionIDL dernierePrediction;
+        };
+
+        typedef sequence<FermeEtatIDL> FermeSeq;
+
+        interface AgroSenseService {
+            FermeEtatIDL getEtatFerme(in long id) raises (FermeNotFoundException);
+            MesureIDL getDonneesFerme(in long id) raises (FermeNotFoundException);
+            FermeSeq getToutesLesFermes();
+            boolean activerIrrigation(in long id) raises (FermeNotFoundException);
+            boolean desactiverIrrigation(in long id) raises (FermeNotFoundException);
+            PredictionIDL getPredictionML(in long id) raises (FermeNotFoundException);
+        };
+    };
+};
